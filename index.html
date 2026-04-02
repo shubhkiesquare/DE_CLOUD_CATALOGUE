@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Data Engineering Catalogue</title>
+    <style>
+      :root {
+        --bg: #0b1220;
+        --card: rgba(255, 255, 255, 0.06);
+        --card-2: rgba(255, 255, 255, 0.09);
+        --text: rgba(255, 255, 255, 0.92);
+        --muted: rgba(255, 255, 255, 0.7);
+        --brand: #6ae4ff;
+        --brand-2: #a78bfa;
+        --border: rgba(255, 255, 255, 0.12);
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica,
+          Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        background:
+          radial-gradient(1000px 500px at 10% 0%, rgba(106, 228, 255, 0.18), transparent 55%),
+          radial-gradient(900px 450px at 95% 10%, rgba(167, 139, 250, 0.16), transparent 50%),
+          radial-gradient(700px 350px at 30% 95%, rgba(106, 228, 255, 0.10), transparent 55%),
+          var(--bg);
+        color: var(--text);
+        line-height: 1.45;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px 16px 48px;
+      }
+
+      header {
+        padding: 28px 0 8px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, rgba(106, 228, 255, 0.95), rgba(167, 139, 250, 0.95));
+        box-shadow: 0 10px 35px rgba(106, 228, 255, 0.18);
+      }
+
+      .brand h1 {
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: 0.2px;
+      }
+
+      .brand p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .pill {
+        padding: 10px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--muted);
+        font-size: 13px;
+        transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+      }
+
+      .pill:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+
+      .hero {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .hero-left {
+        padding: 22px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.08) 0%,
+            rgba(255, 255, 255, 0.04) 100%
+          ),
+          rgba(255, 255, 255, 0.03);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-left h2 {
+        margin: 0 0 10px;
+        font-size: 26px;
+        line-height: 1.1;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, var(--brand), var(--brand-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-left p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 60ch;
+      }
+
+      .hero-right {
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.03);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-right img {
+        width: 100%;
+        height: 100%;
+        max-height: 260px;
+        object-fit: cover;
+        display: block;
+      }
+
+      section {
+        margin-top: 26px;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.9);
+      }
+
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+
+      @media (max-width: 980px) {
+        .gallery {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .thumb {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+      }
+
+      .thumb img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .thumb figcaption {
+        padding: 10px 12px;
+        font-size: 12px;
+        color: var(--muted);
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .thumb-btn {
+        appearance: none;
+        -webkit-appearance: none;
+        padding: 0;
+        margin: 0;
+        border: 0;
+        background: transparent;
+        width: 100%;
+        display: block;
+        cursor: pointer;
+      }
+
+      .thumb-btn:focus-visible {
+        outline: 2px solid rgba(106, 228, 255, 0.9);
+        outline-offset: 3px;
+      }
+
+      .catalog {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+      }
+
+      @media (max-width: 900px) {
+        .catalog {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.035);
+        overflow: hidden;
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+        display: grid;
+        grid-template-rows: auto 1fr;
+      }
+
+      .card-media {
+        position: relative;
+      }
+
+      .card-media img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .card-media::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, transparent, rgba(11, 18, 32, 0.9));
+        pointer-events: none;
+      }
+
+      .card-body {
+        padding: 16px;
+      }
+
+      .card h3 {
+        margin: 0 0 10px;
+        font-size: 16px;
+        letter-spacing: 0.2px;
+      }
+
+      .meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .count-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.05);
+        color: rgba(255, 255, 255, 0.85);
+        font-size: 13px;
+      }
+
+      .card ul {
+        margin: 0;
+        padding-left: 18px;
+        color: var(--muted);
+      }
+
+      .card li {
+        margin: 8px 0;
+      }
+
+      .outcome {
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        border: 1px solid rgba(106, 228, 255, 0.25);
+        background: linear-gradient(180deg, rgba(106, 228, 255, 0.10), rgba(167, 139, 250, 0.05));
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 14px;
+      }
+
+      .outcome strong {
+        color: white;
+      }
+
+      footer {
+        margin-top: 34px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.10);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 22px;
+        z-index: 9999;
+      }
+
+      .modal[aria-hidden="false"] {
+        display: flex;
+      }
+
+      .modal-dialog {
+        width: min(1100px, 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        align-items: center;
+        position: relative;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 26px;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .modal-close:hover {
+        background: rgba(255, 255, 255, 0.10);
+      }
+
+      #modal-img {
+        max-width: 100%;
+        max-height: 90vh;
+        object-fit: contain;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .modal-caption {
+        width: 100%;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+        padding: 0 6px;
+      }
+
+      body.modal-open {
+        overflow: hidden;
+      }
+
+      /* Futuristic AI ambient effects */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          to bottom,
+          rgba(106, 228, 255, 0.06) 0px,
+          rgba(106, 228, 255, 0.06) 1px,
+          rgba(0, 0, 0, 0) 4px,
+          rgba(0, 0, 0, 0) 10px
+        );
+        opacity: 0.25;
+        mix-blend-mode: screen;
+        animation: scanlines 7s linear infinite;
+        z-index: 0;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: -40%;
+        pointer-events: none;
+        background: radial-gradient(
+          circle at 20% 20%,
+          rgba(106, 228, 255, 0.18),
+          transparent 35%
+        );
+        animation: drift 12s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      @keyframes scanlines {
+        0% {
+          transform: translateY(-10px);
+        }
+        100% {
+          transform: translateY(10px);
+        }
+      }
+
+      @keyframes drift {
+        0% {
+          transform: translate3d(0, 0, 0);
+        }
+        50% {
+          transform: translate3d(35px, 18px, 0);
+        }
+        100% {
+          transform: translate3d(0, 0, 0);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        body::before,
+        body::after,
+        .ai-orb {
+          animation: none !important;
+        }
+      }
+
+      .ai-guide {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        width: 360px;
+        max-width: calc(100vw - 36px);
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(106, 228, 255, 0.22);
+        border-radius: 18px;
+        box-shadow: 0 22px 70px rgba(0, 0, 0, 0.45);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 14px 14px 12px;
+        z-index: 10000;
+      }
+
+      .ai-guide.hidden {
+        display: none;
+      }
+
+      .ai-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+
+      .ai-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.9);
+        letter-spacing: 0.2px;
+      }
+
+      .ai-orb {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 30%, #ffffff, rgba(106, 228, 255, 0.7) 40%, rgba(167, 139, 250, 0.2) 70%);
+        box-shadow: 0 0 0 4px rgba(106, 228, 255, 0.12), 0 0 25px rgba(106, 228, 255, 0.35);
+        animation: orbPulse 1.8s ease-in-out infinite;
+      }
+
+      @keyframes orbPulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.95;
+        }
+        50% {
+          transform: scale(1.15);
+          opacity: 1;
+        }
+      }
+
+      .ai-title {
+        font-weight: 700;
+      }
+
+      .ai-close {
+        appearance: none;
+        -webkit-appearance: none;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        color: rgba(255, 255, 255, 0.92);
+        border-radius: 999px;
+        width: 28px;
+        height: 28px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        line-height: 1;
+      }
+
+      .ai-text {
+        color: var(--muted);
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .ai-next {
+        width: 100%;
+        appearance: none;
+        -webkit-appearance: none;
+        border: 1px solid rgba(106, 228, 255, 0.35);
+        background: linear-gradient(135deg, rgba(106, 228, 255, 0.18), rgba(167, 139, 250, 0.10));
+        color: rgba(255, 255, 255, 0.92);
+        border-radius: 14px;
+        padding: 10px 12px;
+        cursor: pointer;
+        font-size: 13px;
+        transition: transform 140ms ease, background 140ms ease, border-color 140ms ease;
+      }
+
+      .ai-next:hover {
+        transform: translateY(-1px);
+        border-color: rgba(106, 228, 255, 0.55);
+      }
+
+      @media print {
+        /* Make the PDF readable */
+        body {
+          background: white !important;
+          color: #0b1220 !important;
+          -webkit-print-color-adjust: exact;
+          print-color-adjust: exact;
+          overflow: visible !important;
+        }
+
+        body::before,
+        body::after {
+          display: none !important;
+        }
+
+        .ai-guide {
+          display: none !important;
+        }
+
+        /* Hide modal-related UI (should be closed anyway) */
+        .modal {
+          display: none !important;
+        }
+
+        /* Remove dark-glow cards */
+        .hero-left,
+        .hero-right,
+        .card,
+        .outcome {
+          background: white !important;
+          border-color: rgba(11, 18, 32, 0.18) !important;
+          box-shadow: none !important;
+          color: #0b1220 !important;
+        }
+
+        .hero-right img {
+          max-height: none;
+        }
+
+        .pill {
+          border-color: rgba(11, 18, 32, 0.18) !important;
+          color: #0b1220 !important;
+          background: #f6f7fb !important;
+        }
+
+        .count-badge {
+          border-color: rgba(11, 18, 32, 0.18) !important;
+          background: #f6f7fb !important;
+          color: #0b1220 !important;
+        }
+
+        a {
+          text-decoration: underline;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <div class="topbar">
+          <div class="brand" aria-label="Data engineering catalogue">
+            <div class="logo" aria-hidden="true"></div>
+            <div>
+              <h1>Data Engineering Catalogue</h1>
+              <p>Structured services for modern data platforms</p>
+            </div>
+          </div>
+
+          <nav aria-label="Catalogue navigation">
+            <a class="pill" href="#platform">Data Platform</a>
+            <a class="pill" href="#analytics">Analytics</a>
+            <a class="pill" href="#migration">Migration</a>
+            <a class="pill" href="#quality">Data Quality</a>
+          </nav>
+        </div>
+
+        <div class="hero">
+          <div class="hero-left">
+            <h2>
+              Build <span class="gradient-text">reliable</span> pipelines, dashboards, and modern data foundations.
+            </h2>
+            <p>
+              This catalogue turns your service areas into a clean, customer-friendly layout: each
+              section has the 4 core offerings and the measurable outcome they enable.
+            </p>
+          </div>
+          <div class="hero-right">
+            <img
+              src="./complex-data-warehouse-structure.png"
+              alt="Data warehouse architecture overview"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </header>
+
+      <section aria-label="Architecture gallery">
+        <h2 class="section-title">Architecture Snapshot Gallery</h2>
+        <div class="gallery" id="gallery"></div>
+      </section>
+
+      <section aria-label="Service catalogue">
+        <h2 class="section-title">Catalogue</h2>
+
+        <div class="catalog">
+          <article id="platform" class="card">
+            <div class="card-media">
+              <img
+                src="./complex-data-warehouse-structure.png"
+                alt="Data lake and warehouse architecture"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <div class="meta">
+                <h3>Data Platform Setup</h3>
+                <span class="count-badge" aria-label="Four offerings">4 offerings</span>
+              </div>
+              <ul>
+                <li>Data ingestion from APIs, databases, and files</li>
+                <li>Data lake &amp; warehouse setup</li>
+                <li>ETL/ELT pipeline development</li>
+                <li>Scalable architecture design</li>
+              </ul>
+              <div class="outcome">
+                <strong>Outcome:</strong> Centralized, structured, and usable data
+              </div>
+            </div>
+          </article>
+
+          <article id="analytics" class="card">
+            <div class="card-media">
+              <img
+                src="./kpis-scorecard-dashboards3.png"
+                alt="KPI dashboards and analytics"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <div class="meta">
+                <h3>Analytics &amp; Dashboards</h3>
+                <span class="count-badge" aria-label="Three offerings">3 offerings</span>
+              </div>
+              <ul>
+                <li>KPI definition and tracking</li>
+                <li>Dashboard development using Power BI and Tableau</li>
+                <li>Real-time reporting systems</li>
+              </ul>
+              <div class="outcome">
+                <strong>Outcome:</strong> Faster, data-driven decisions
+              </div>
+            </div>
+          </article>
+
+          <article id="migration" class="card">
+            <div class="card-media">
+              <img
+                src="./Migration of Oracle Database to Snowflake.webp"
+                alt="Data migration from legacy to cloud"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <div class="meta">
+                <h3>Data Migration &amp; Modernization</h3>
+                <span class="count-badge" aria-label="Three offerings">3 offerings</span>
+              </div>
+              <ul>
+                <li>On-prem to cloud migration</li>
+                <li>Legacy system modernization</li>
+                <li>Performance optimization</li>
+              </ul>
+              <div class="outcome">
+                <strong>Outcome:</strong> Reduced cost + improved performance
+              </div>
+            </div>
+          </article>
+
+          <article id="quality" class="card">
+            <div class="card-media">
+              <img
+                src="./1710604069776.png"
+                alt="Data validation and monitoring concept"
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <div class="meta">
+                <h3>Data Quality &amp; Validation</h3>
+                <span class="count-badge" aria-label="Three offerings">3 offerings</span>
+              </div>
+              <ul>
+                <li>Automated validation pipelines</li>
+                <li>Data anomaly detection</li>
+                <li>Monitoring &amp; alerts</li>
+              </ul>
+              <div class="outcome">
+                <strong>Outcome:</strong> Trusted and reliable data
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer>
+        <div>
+          Tip: open `index.html` in any browser. Images are loaded from the same folder for
+          a quick, portable catalogue.
+        </div>
+      </footer>
+    </div>
+
+    <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Full image viewer">
+      <div class="modal-dialog">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close viewer">&times;</button>
+        <img id="modal-img" alt="" />
+        <div id="modal-caption" class="modal-caption"></div>
+      </div>
+    </div>
+
+    <aside class="ai-guide" id="ai-guide" aria-live="polite">
+      <div class="ai-head">
+        <div class="ai-badge">
+          <span class="ai-orb" aria-hidden="true"></span>
+          <span class="ai-title">AI Guide</span>
+        </div>
+        <button type="button" class="ai-close" id="ai-guide-close" aria-label="Hide AI guide">&times;</button>
+      </div>
+      <div class="ai-text" id="ai-guide-text">
+        Click any architecture image to get a quick AI walkthrough and suggested next step.
+      </div>
+      <button type="button" class="ai-next" id="ai-guide-next" disabled>
+        Jump to related section
+      </button>
+    </aside>
+
+    <script>
+      (function () {
+        var imageFiles = [
+          "0_oq5YC9f45T69JHPf.png",
+          "0_WOqW7Q138AhHuALC.png",
+          "1_CNPHD9EFgZOwL_2YIVC-ww.png",
+          "1_qF_r6r4AgEk_6aULRfDrzQ.png",
+          "1_VO3hSPUcXorXwPxig_YsUQ.png",
+          "1_XwMHFRxqjhAEiYJAqCKD0A.png",
+          "1_ZIQCnQfU33dQbb1XRl2n7g.png",
+          "1710604069776.png",
+          "1746475690733.png",
+          "1764390587160.png",
+          "1764390737666.png",
+          "1772712246438.png",
+          "411e4603f3ec2c3c6e171276d0ed82d91e60a003.jpg",
+          "6571531ad3fe506149b8320f_app_layer (1).webp",
+          "6571531ad3fe506149b8320f_app_layer.webp",
+          "azure-synapse-ecosystem.png",
+          "complex-data-warehouse-structure.png",
+          "Data_Warehousing_Pipeline.max-1500x1500.png",
+          "Data-pipelines-move-data-from-raw-to-usable-1.png",
+          "DBBLOG-1982-architecture-diagram-1-1024x625.png",
+          "kpis-scorecard-dashboards3.png",
+          "Migration of Oracle Database to Snowflake.webp",
+          "MoovitRedshift1.png",
+          "picture-10.png",
+          "Unveiling_the_AWS_DMS_Architecture__A_Deep_Dive_muhdmf.svg"
+        ];
+
+        var gallery = document.getElementById("gallery");
+        var modal = document.getElementById("modal");
+        var modalImg = document.getElementById("modal-img");
+        var modalCaption = document.getElementById("modal-caption");
+        var modalClose = document.getElementById("modal-close");
+
+        var aiGuide = document.getElementById("ai-guide");
+        var aiGuideText = document.getElementById("ai-guide-text");
+        var aiGuideNext = document.getElementById("ai-guide-next");
+        var aiGuideClose = document.getElementById("ai-guide-close");
+
+        var lastFocusEl = null;
+
+        function toSrc(fileName) {
+          // Encode for filenames with spaces/parentheses.
+          return "./" + encodeURIComponent(fileName);
+        }
+
+        function formatCaption(fileName) {
+          var name = fileName.replace(/\.[a-zA-Z0-9]+$/, "");
+          name = name.replaceAll("_", " ").replace(/\s+/g, " ").trim();
+          return name.length ? name : "Image";
+        }
+
+        function getGalleryCaption(fileName, index) {
+          // Client-friendly names for the images that already have meaningful filenames.
+          var friendlyMap = {
+            "0_oq5YC9f45T69JHPf.png": "Data Validation Workflow (BigQuery + Cloud Storage)",
+            "0_WOqW7Q138AhHuALC.png": "Data Quality Alert & Monitoring Pipeline (Glue + EventBridge)",
+            "1_CNPHD9EFgZOwL_2YIVC-ww.png": "Migrating Data to Azure (End-to-End Architecture)",
+            "1_qF_r6r4AgEk_6aULRfDrzQ.png": "DataOps + MLOps Lakehouse (Kubeflow Workflow)",
+            "1_VO3hSPUcXorXwPxig_YsUQ.png": "Azure Data Orchestration (Synapse + Power BI)",
+            "1_XwMHFRxqjhAEiYJAqCKD0A.png": "Data Validation Framework (Schema + Semantic + Statistical)",
+            "1_ZIQCnQfU33dQbb1XRl2n7g.png": "GCP Data Pipeline (BigQuery DWH + Looker)",
+
+            "1710604069776.png": "Modern Cloud Data Architecture (Governance + Batch/Real-time)",
+            "1746475690733.png": "ETL Observability (Signal Escalation Pyramid)",
+            "1764390587160.png": "dbt Observability (Anomaly Detection + Notifications)",
+            "1764390737666.png": "Data Quality Framework (Azure + Great Expectations)",
+            "1772712246438.png": "Legacy BI to Modern Unified Data Platform",
+            "411e4603f3ec2c3c6e171276d0ed82d91e60a003.jpg": "Unified AI Data Lakehouse (Vector Search + LLM Integration)",
+
+            "6571531ad3fe506149b8320f_app_layer.webp": "AI-Ready Application Layer (Governed AI APIs)",
+            "6571531ad3fe506149b8320f_app_layer (1).webp": "AI-Ready Application Layer (Governed AI APIs)",
+
+            "azure-synapse-ecosystem.png": "Azure Synapse Ecosystem (Ingest to Real-time Analytics)",
+            "complex-data-warehouse-structure.png": "Scalable Data Warehouse Architecture (Ingest -> Lake -> Synapse)",
+            "Data-pipelines-move-data-from-raw-to-usable-1.png": "Raw-to-Usable Data Pipelines (Batch + Real-time)",
+            "Data_Warehousing_Pipeline.max-1500x1500.png": "Data Warehousing Pipeline (Source -> Storage -> Analytics & BI)",
+            "kpis-scorecard-dashboards3.png": "Data Quality KPI Dashboards (DQOps Scorecard)",
+
+            "Migration of Oracle Database to Snowflake.webp": "Oracle to Snowflake Database Migration",
+            "MoovitRedshift1.png": "Moovit Redshift Spectrum (Glue Catalog to Data Lake)",
+            "picture-10.png": "Snowflake + dbt Analytics Pipeline (Reverse ETL & BI Tools)",
+
+            "DBBLOG-1982-architecture-diagram-1-1024x625.png": "AWS DMS Database Migration (Logs + S3 Time Travel)",
+            "Unveiling_the_AWS_DMS_Architecture__A_Deep_Dive_muhdmf.svg": "AWS DMS Architecture (Deep Dive)"
+          };
+
+          if (friendlyMap[fileName]) return friendlyMap[fileName];
+
+          // Default fallback: avoids exposing raw/hashed filenames in the UI.
+          var ordinal = String(index + 1).padStart(2, "0");
+          if (fileName.indexOf("0_") === 0) return "Architecture Variant A " + ordinal;
+          if (fileName.indexOf("1_") === 0) return "Architecture Variant B " + ordinal;
+          return "Architecture Snapshot " + ordinal;
+        }
+
+        function openModal(fullSrc, caption) {
+          lastFocusEl = document.activeElement;
+          modalImg.src = fullSrc;
+          modalImg.alt = caption || "Full image";
+          modalCaption.textContent = caption || "";
+          modal.setAttribute("aria-hidden", "false");
+          document.body.classList.add("modal-open");
+
+          if (modalClose) modalClose.focus();
+        }
+
+        function closeModal() {
+          modal.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("modal-open");
+          modalImg.src = "";
+          modalCaption.textContent = "";
+
+          if (lastFocusEl && typeof lastFocusEl.focus === "function") {
+            lastFocusEl.focus();
+          }
+        }
+
+        function bindAllOpenableImages() {
+          // Make the cards' images clickable too.
+          var cardImgs = document.querySelectorAll(".card-media img");
+          cardImgs.forEach(function (img) {
+            if (!img.dataset.fullsrc) {
+              img.dataset.fullsrc = img.getAttribute("src") || "";
+              img.dataset.caption = img.getAttribute("alt") || formatCaption(img.dataset.fullsrc.split("/").pop());
+              img.style.cursor = "pointer";
+            }
+          });
+        }
+
+        function normalizeText(s) {
+          return String(s || "").toLowerCase();
+        }
+
+        function getRelatedSection(caption) {
+          var c = normalizeText(caption);
+          if (c.indexOf("migration") !== -1) return { id: "migration", label: "Data Migration & Modernization" };
+          if (c.indexOf("kpi") !== -1 || c.indexOf("dashboard") !== -1 || c.indexOf("looker") !== -1 || c.indexOf("power bi") !== -1 || c.indexOf("bi") !== -1 || c.indexOf("report") !== -1)
+            return { id: "analytics", label: "Analytics & Dashboards" };
+          if (c.indexOf("quality") !== -1 || c.indexOf("validation") !== -1 || c.indexOf("dq") !== -1 || c.indexOf("anomaly") !== -1 || c.indexOf("observability") !== -1)
+            return { id: "quality", label: "Data Quality & Validation" };
+          return { id: "platform", label: "Data Platform Setup" };
+        }
+
+        function updateAiGuide(caption) {
+          if (!aiGuideText || !aiGuideNext) return;
+
+          var rel = getRelatedSection(caption);
+          var shortCaption = caption || "this architecture";
+
+          if (aiGuide) aiGuide.classList.remove("hidden");
+
+          aiGuideText.textContent =
+            "AI Insight: " +
+            shortCaption +
+            ". Suggested next step: review " +
+            rel.label +
+            " in the catalogue.";
+
+          aiGuideNext.disabled = false;
+          aiGuideNext.setAttribute("data-target-id", rel.id);
+          aiGuideNext.textContent = "Jump to " + rel.label;
+        }
+
+        if (gallery) {
+          // Render all images as thumbnails.
+          imageFiles.forEach(function (fileName, idx) {
+            var fullSrc = toSrc(fileName);
+            var caption = getGalleryCaption(fileName, idx);
+
+            var fig = document.createElement("figure");
+            fig.className = "thumb";
+
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "thumb-btn";
+            btn.dataset.fullsrc = fullSrc;
+            btn.dataset.caption = caption;
+            btn.setAttribute("aria-label", "Open full image: " + caption);
+            btn.title = caption;
+
+            var img = document.createElement("img");
+            img.src = fullSrc;
+            img.alt = caption;
+            img.loading = "lazy";
+
+            btn.appendChild(img);
+            fig.appendChild(btn);
+
+            var fc = document.createElement("figcaption");
+            fc.textContent = caption;
+            fig.appendChild(fc);
+
+            gallery.appendChild(fig);
+          });
+        }
+
+        // Click-to-open (gallery thumbnails + card images).
+        document.addEventListener("click", function (e) {
+          var target = e.target;
+          if (!target) return;
+          var openEl = target.closest && target.closest("[data-fullsrc]");
+          if (!openEl) return;
+          e.preventDefault();
+          var caption = openEl.dataset.caption || openEl.getAttribute("alt") || "";
+          openModal(openEl.dataset.fullsrc, caption);
+          updateAiGuide(caption);
+        });
+
+        // Close interactions.
+        modalClose.addEventListener("click", closeModal);
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && modal.getAttribute("aria-hidden") === "false") {
+            closeModal();
+          }
+        });
+
+        aiGuideClose.addEventListener("click", function () {
+          if (aiGuide) aiGuide.classList.add("hidden");
+        });
+
+        aiGuideNext.addEventListener("click", function () {
+          var id = aiGuideNext.getAttribute("data-target-id") || "";
+          if (!id) return;
+          var section = document.getElementById(id);
+          if (!section) return;
+          section.scrollIntoView({ behavior: "smooth", block: "start" });
+          aiGuideNext.disabled = true;
+        });
+
+        bindAllOpenableImages();
+      })();
+    </script>
+  </body>
+</html>
+
